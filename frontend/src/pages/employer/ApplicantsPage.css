@@ -1,0 +1,220 @@
+.applicants-page {
+  padding: 2rem 0 4rem;
+}
+
+.applicants-header {
+  margin-bottom: 2rem;
+}
+
+.back-link {
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.back-link:hover { text-decoration: underline; }
+
+.applicants-header h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.applicants-header p { color: var(--text-secondary); }
+
+.applicants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 1.25rem;
+}
+
+.applicant-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: box-shadow 0.2s;
+}
+
+.applicant-card:hover { box-shadow: var(--shadow); }
+
+.applicant-card__header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.applicant-card__avatar {
+  width: 48px;
+  height: 48px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.applicant-card__header > div:nth-child(2) { flex: 1; }
+
+.applicant-card__header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+
+.applicant-card__email {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.applicant-card__email:hover { color: var(--primary); }
+
+.applicant-card__status { white-space: nowrap; }
+
+.applicant-card__detail {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.applicant-card__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.skill-tag-sm {
+  background: var(--bg-light);
+  color: var(--text-secondary);
+  padding: 0.2rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+}
+
+.applicant-card__cover,
+.applicant-card__notes {
+  background: var(--bg-light);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  font-size: 0.825rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.applicant-card__cover strong,
+.applicant-card__notes strong {
+  display: block;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.applicant-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.applicant-card__date {
+  font-size: 0.775rem;
+  color: var(--text-secondary);
+}
+
+.applicant-card__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.applicant-action-btn {
+  padding: 0.4rem 0.875rem;
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.applicant-action-btn--resume {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.applicant-action-btn--resume:hover { background: var(--primary); color: white; }
+
+.applicant-action-btn--update {
+  background: var(--secondary);
+  color: white;
+}
+
+.applicant-action-btn--update:hover { background: var(--secondary-dark); }
+
+/* Modal reuse */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal {
+  background: white;
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal__header h2 { font-size: 1.15rem; font-weight: 700; }
+
+.modal__close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  line-height: 1;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.modal__close:hover { background: var(--bg-light); }
+
+@media (max-width: 600px) {
+  .applicants-grid { grid-template-columns: 1fr; }
+}
